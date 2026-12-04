@@ -2,388 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korean by Ear</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday learning: calm, clear, a little playful
-   IDEA the course is a Seoul metro line; each unit is a station, the phrase card is the platform speaker
-   PICTURE the big phrase card: huge tappable Hangul over a live waveform that pulses while Korean is spoken
-   COLOUR obangsaek: deep Seoul blue band, white ground, cinnabar red accent, yellow for progress
-   TYPE Black Han Sans for Hangul display + Noto Sans KR for everything else
-   LAYOUT blue band with title and the metro line; below, card (2/3) beside phrase list (1/3); phone stacks line, card, list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#141821,#edf0f7);--mut:light-dark(#5a6275,#a3acc2);--blue:light-dark(#1f47a6,#15306f);--blue2:light-dark(#2b5cc9,#2d55b0);--red:light-dark(#d93a2b,#ff6a58);--yel:#f5b915;--card:light-dark(#f2f4f9,#151e35);--line:light-dark(#d8deea,#2a3552);--soft:light-dark(#e6ebf6,#1d2844)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--blue);color:#fff}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 28px}
-h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-h1 span{font-family:"Black Han Sans",sans-serif;font-weight:400;display:block;font-size:.62em;opacity:.8;letter-spacing:0;margin-top:6px}
-.sets{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
-.sets label{display:flex;gap:8px;align-items:center;white-space:nowrap}
-.sets select{background:#ffffff1f;border:1px solid #ffffff55;border-radius:8px;padding:8px 10px;font-size:16px;max-width:200px}
-.sets select option{color:#141821}
-input[type=range]{accent-color:var(--yel);width:110px}
-input[type=checkbox]{accent-color:var(--yel);width:20px;height:20px}
-.metro{margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.track{display:grid;grid-template-columns:repeat(9,minmax(96px,1fr));position:relative;min-width:880px}
-.track::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:8px;border-radius:4px;background:#ffffff40}
-.stn{position:relative;scroll-snap-align:start;background:none;border:0;color:#fff;display:grid;justify-items:center;gap:6px;padding:0 4px;text-align:center;min-height:44px}
-.dot{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--yel) calc(var(--p)*1%),#ffffff38 0);transition:transform .2s}
-.dot b{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:400 17px "Black Han Sans",sans-serif}
-.stn.on .dot b{background:var(--red)}
-.stn:hover .dot{transform:scale(1.07)}
-.stn .nm{font-size:14px;font-weight:700;line-height:1.2}
-.stn .pc{font-size:13px;opacity:.75}
-.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;padding-bottom:0}
-.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
-.tabs button{border:0;background:none;border-radius:9px;padding:9px 18px;min-height:44px;font-weight:700;color:var(--mut)}
-.tabs button.on{background:var(--blue2);color:#fff}
-.hint{color:var(--mut);font-size:14px;margin:0}
-.warn{background:light-dark(#fff3cd,#3a2f0b);border:1px solid var(--yel);border-radius:10px;padding:10px 14px;font-size:14px;margin:16px 0 0}
-.stage{display:grid;gap:22px;padding-top:18px}
-@media(min-width:900px){.stage{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}.card{position:sticky;top:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px);display:grid;gap:14px;min-height:430px;align-content:start}
-.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
-.ko{font-family:"Black Han Sans",sans-serif;font-size:clamp(38px,6.4vw,68px);line-height:1.12;display:flex;flex-wrap:wrap;gap:0 .3em;margin:4px 0 0;word-break:keep-all}
-.ko button{background:none;border:0;padding:0 2px;border-radius:8px;font:inherit;line-height:inherit;color:var(--ink)}
-.ko button:hover{background:var(--soft);color:var(--blue2)}
-.rom{font-size:19px;color:var(--blue2);font-weight:500;margin:0}
-.en{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:0;line-height:1.25}
-.note{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
-.veil .ko,.veil .rom{filter:blur(11px);user-select:none}
-.veil .ko button{pointer-events:none}
-.reveal{justify-self:start;border:1px dashed var(--line);background:none;border-radius:8px;padding:6px 12px;font-size:14px;color:var(--mut);min-height:36px}
-.wave{height:70px;display:flex;align-items:center;gap:4px}
-.wave i{flex:1;max-width:12px;border-radius:6px;background:var(--blue2);height:calc(var(--h)*1%);opacity:.32;transform-origin:center;transition:opacity .2s}
-.wave.on i{opacity:1;animation:bob .5s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s)}
-.wave.on i:nth-child(3n){background:var(--red)}
-@keyframes bob{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.wave.on i{animation:none}.dot{transition:none}}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.btn:hover{border-color:var(--blue2)}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff;padding-inline:22px}
-.btn.go{background:var(--blue2);border-color:var(--blue2);color:#fff}
-.btn svg{width:18px;height:18px;fill:currentColor}
-.btn:disabled{opacity:.45;cursor:default}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;min-height:52px;font-weight:500}
-.opt.ok{border-color:#1f9d55;background:light-dark(#e3f6eb,#10331f)}
-.opt.no{border-color:var(--red);background:light-dark(#fde7e4,#3b1612)}
-.big{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:0}
-.timer{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
-.timer i{display:block;height:100%;width:0;background:var(--yel)}
-.step{font-weight:700;color:var(--red);margin:0}
-.score{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
-.score b{color:var(--ink);font-size:18px}
-.side h2{font-size:18px;margin:0 0 4px}
-.side .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list li{border-bottom:1px solid var(--line)}
-.list button{width:100%;background:none;border:0;text-align:left;padding:10px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;min-height:44px;border-radius:8px}
-.list button:hover{background:var(--card)}
-.list button.on{background:var(--soft)}
-.list .k{font-weight:700;font-size:17px}
-.list .e{grid-column:1;color:var(--mut);font-size:14px}
-.str{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:3px}
-.str i{width:7px;height:16px;border-radius:2px;background:var(--line)}
-.str i.f{background:var(--yel)}
-.empty{color:var(--mut)}
-.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:28px}
-.foot p{margin:0 0 6px;max-width:80ch}
-.link{background:none;border:0;color:var(--red);font-weight:700;padding:0;text-decoration:underline;font-size:14px}
-kbd{font:13px/1 inherit;border:1px solid var(--line);border-radius:4px;padding:2px 5px}
-@media(max-width:600px){.sets{gap:10px 14px}.tabs{width:100%}.tabs button{flex:1;padding-inline:8px}.card{min-height:0}.btn{padding:10px 12px}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn spoken Korean by ear: listen, shadow, quiz and drill everyday phrases.">
+<meta name="theme-color" content="#1f47a6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>OK Korean</title>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <div class="top">
-      <h1>Korean by Ear<span>귀로 배우는 한국어</span></h1>
-      <div class="sets">
-        <label for="rate">Speed <input id="rate" type="range" min="0.5" max="1.1" step="0.05"> <span id="rateV"></span></label>
-        <label for="voice">Voice <select id="voice"></select></label>
-        <label for="romT"><input id="romT" type="checkbox"> Romanization</label>
-        <label for="hanT"><input id="hanT" type="checkbox"> Show Hangul</label>
-      </div>
-    </div>
-    <nav class="metro" aria-label="Units"><div class="track" id="track"></div></nav>
+<a class="skip" href="#card">Skip to the phrase card</a>
+<header class="hdr">
+  <div class="wrap top">
+    <h1>OK Korean <span lang="ko">귀로 배우는 한국어</span></h1>
+    <button class="iconbtn" id="openSettings" data-k="settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      <span>Settings</span>
+    </button>
   </div>
+  <nav class="wrap metro" aria-label="Units">
+    <button class="mscroll" data-k="mleft" id="mleft" aria-label="Scroll units left" tabindex="-1">‹</button>
+    <div class="mtrack" id="mtrack"><div class="track" id="track"></div></div>
+    <button class="mscroll" data-k="mright" id="mright" aria-label="Scroll units right" tabindex="-1">›</button>
+  </nav>
 </header>
-<main class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="bar2">
-      <div class="tabs" role="tablist" id="tabs">
-        <button data-m="learn" role="tab">Learn</button>
-        <button data-m="listen" role="tab">Listen quiz</button>
-        <button data-m="speak" role="tab">Speak drill</button>
-      </div>
-      <p class="hint" id="hint"></p>
+<main class="wrap">
+  <div class="bar2">
+    <div class="tabs" role="tablist" aria-label="Practice mode" id="tabs">
+      <button data-m="learn" data-k="tab-learn" role="tab" id="tab-learn" aria-controls="card">Learn</button>
+      <button data-m="listen" data-k="tab-listen" role="tab" id="tab-listen" aria-controls="card">Listen quiz</button>
+      <button data-m="speak" data-k="tab-speak" role="tab" id="tab-speak" aria-controls="card">Speak drill</button>
     </div>
-    <div id="warn"></div>
-    <div class="stage">
-      <section class="card" id="card" aria-live="polite"></section>
-      <aside class="side" id="side"></aside>
-    </div>
-    <div class="foot band" style="padding-inline:0">
-      <p>Audio comes from your device's built-in Korean text-to-speech voice, so it sounds best in Chrome, Edge or Safari with a Korean voice installed. Progress bars fill from the Listen quiz and Speak drill and are saved in this browser only.</p>
-      <p>Keys: <kbd>Space</kbd> play, <kbd>S</kbd> slow, <kbd>←</kbd> <kbd>→</kbd> previous / next phrase. <button class="link" id="reset">Reset my progress</button></p>
-    </div>
+    <p class="hint" id="hint"></p>
   </div>
+  <div id="notice"></div>
+  <div class="stage">
+    <section class="card" id="card" role="tabpanel" tabindex="-1"></section>
+    <aside class="side" id="side" aria-label="Phrases in this unit"></aside>
+  </div>
+  <footer class="foot">
+    <p id="audioNote"></p>
+    <p>Keys: <kbd>Space</kbd> play or start, <kbd>S</kbd> slow, <kbd>←</kbd> <kbd>→</kbd> phrase, <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>N</kbd> next, <kbd>Y</kbd>/<kbd>N</kbd> grade a drill.</p>
+  </footer>
 </main>
-<script>
-{
-const U=[
- {n:"Greetings",k:"인사",p:[
-  ["안녕하세요","annyeonghaseyo","Hello","The all-purpose polite greeting, any time of day."],
-  ["감사합니다","gamsahamnida","Thank you","Formal. The ㅂ before 니 is said like m: gamsa-ham-nida."],
-  ["고마워요","gomawoyo","Thanks","Warmer and less formal than 감사합니다."],
-  ["죄송합니다","joesonghamnida","I'm sorry","Formal apology. 미안해요 (mianhaeyo) is softer."],
-  ["괜찮아요","gwaenchanayo","It's okay / I'm fine","Also a polite no thanks when offered something."],
-  ["네","ne","Yes","Also used as uh-huh while listening."],
-  ["아니요","aniyo","No",""],
-  ["안녕히 가세요","annyeonghi gaseyo","Goodbye (to someone leaving)","Literally: go in peace."],
-  ["안녕히 계세요","annyeonghi gyeseyo","Goodbye (when you leave)","Literally: stay in peace."]]},
- {n:"Meeting people",k:"만남",p:[
-  ["처음 뵙겠습니다","cheoeum boepgetseumnida","Nice to meet you (very polite)","Said the first time you meet someone."],
-  ["만나서 반가워요","mannaseo bangawoyo","Nice to meet you",""],
-  ["이름이 뭐예요?","ireumi mwoyeyo?","What's your name?",""],
-  ["저는 미국 사람이에요","jeoneun miguk saramieyo","I'm American","Swap 미국 for 영국 (UK), 캐나다 (Canada), 호주 (Australia)."],
-  ["어디에서 왔어요?","eodieseo wasseoyo?","Where are you from?",""],
-  ["한국어를 배우고 있어요","hangugeoreul baeugo isseoyo","I'm learning Korean",""],
-  ["한국어를 조금 해요","hangugeoreul jogeum haeyo","I speak a little Korean",""],
-  ["천천히 말해 주세요","cheoncheonhi malhae juseyo","Please speak slowly","-해 주세요 = please do it (for me)."],
-  ["다시 한 번 말해 주세요","dasi han beon malhae juseyo","Please say it one more time",""]]},
- {n:"Café",k:"카페",p:[
-  ["아이스 아메리카노 한 잔 주세요","aiseu amerikano han jan juseyo","One iced americano, please","잔 counts cups. Two cups: 두 잔 (du jan)."],
-  ["이거 주세요","igeo juseyo","This one, please","Point and say it. Works almost everywhere."],
-  ["여기서 먹을 거예요","yeogiseo meogeul geoyeyo","For here","Literally: I'll eat it here."],
-  ["포장해 주세요","pojanghae juseyo","To go, please",""],
-  ["얼마예요?","eolmayeyo?","How much is it?",""],
-  ["카드 돼요?","kadeu dwaeyo?","Can I pay by card?",""],
-  ["화장실이 어디예요?","hwajangsiri eodiyeyo?","Where is the restroom?","X이/가 어디예요? asks where anything is."],
-  ["물 좀 주세요","mul jom juseyo","Some water, please","좀 softens a request, like please."]]},
- {n:"Restaurant",k:"식당",p:[
-  ["여기요!","yeogiyo!","Excuse me! (to call staff)","Literally: over here! Normal and polite in Korea."],
-  ["두 명이에요","du myeongieyo","Table for two","명 counts people. One person: 한 명 (han myeong)."],
-  ["메뉴판 주세요","menyupan juseyo","The menu, please",""],
-  ["뭐가 맛있어요?","mwoga masisseoyo?","What's good here?",""],
-  ["맵지 않게 해 주세요","maepji anke hae juseyo","Not spicy, please",""],
-  ["잘 먹겠습니다","jal meokgetseumnida","Said before eating","Roughly: I will eat well, thank you for the food."],
-  ["맛있어요","masisseoyo","It's delicious",""],
-  ["잘 먹었습니다","jal meogeotseumnida","Said after eating","Thank the host or staff on your way out."],
-  ["계산해 주세요","gyesanhae juseyo","The check, please","In many places you pay at the counter by the door."]]},
- {n:"Getting around",k:"교통",p:[
-  ["지하철역이 어디예요?","jihacheollyeogi eodiyeyo?","Where is the subway station?",""],
-  ["서울역으로 가 주세요","seoullyeogeuro ga juseyo","To Seoul Station, please","Taxi phrase. Place + (으)로 가 주세요."],
-  ["여기서 세워 주세요","yeogiseo sewo juseyo","Please stop here",""],
-  ["이 버스 명동에 가요?","i beoseu myeongdong-e gayo?","Does this bus go to Myeongdong?",""],
-  ["얼마나 걸려요?","eolmana geollyeoyo?","How long does it take?",""],
-  ["똑바로 가세요","ttokbaro gaseyo","Go straight",""],
-  ["오른쪽","oreunjjok","Right (direction)",""],
-  ["왼쪽","oenjjok","Left (direction)",""],
-  ["길을 잃었어요","gireul ireosseoyo","I'm lost",""]]},
- {n:"Numbers & time",k:"숫자",p:[
-  ["하나, 둘, 셋","hana, dul, set","One, two, three (native)","Native numbers count things and hours."],
-  ["일, 이, 삼","il, i, sam","One, two, three (Sino-Korean)","Sino numbers are used for money, dates and minutes."],
-  ["지금 몇 시예요?","jigeum myeot siyeyo?","What time is it now?",""],
-  ["세 시 반이에요","se si banieyo","It's half past three","Hours use native numbers: 세 시 = 3 o'clock."],
-  ["만 원이에요","man wonieyo","It's 10,000 won","Korean counts in units of 10,000 (만)."],
-  ["몇 개요?","myeot gaeyo?","How many?",""],
-  ["오늘","oneul","Today",""],
-  ["내일","naeil","Tomorrow",""],
-  ["어제","eoje","Yesterday",""]]},
- {n:"Shopping",k:"쇼핑",p:[
-  ["그냥 구경하고 있어요","geunyang gugyeonghago isseoyo","I'm just looking",""],
-  ["이거 얼마예요?","igeo eolmayeyo?","How much is this?",""],
-  ["너무 비싸요","neomu bissayo","It's too expensive",""],
-  ["좀 깎아 주세요","jom kkakka juseyo","Could you give me a discount?","Fine at markets, not in department stores."],
-  ["다른 색 있어요?","dareun saek isseoyo?","Do you have another color?",""],
-  ["입어 봐도 돼요?","ibeo bwado dwaeyo?","Can I try it on?","-아/어도 돼요? = is it okay if I…?"],
-  ["이걸로 할게요","igeollo halgeyo","I'll take this one",""],
-  ["봉투 필요 없어요","bongtu piryo eopseoyo","I don't need a bag",""]]},
- {n:"Small talk",k:"대화",p:[
-  ["날씨가 좋네요","nalssiga jonneyo","Nice weather, isn't it?","-네요 adds a mild oh, I notice…"],
-  ["배고파요","baegopayo","I'm hungry",""],
-  ["피곤해요","pigonhaeyo","I'm tired",""],
-  ["좋아요","joayo","Good / I like it / Sounds good",""],
-  ["재미있어요","jaemiisseoyo","It's fun / interesting",""],
-  ["알겠어요","algesseoyo","Got it / Understood",""],
-  ["몰라요","mollayo","I don't know",""],
-  ["잠깐만요","jamkkanmanyo","Just a moment / Excuse me (passing)","Also used to squeeze past people."]]}
-];
-const ALL=[];U.forEach((u,ui)=>u.p.forEach((p,pi)=>ALL.push({id:ui+"-"+pi,ui,ko:p[0],rom:p[1],en:p[2],note:p[3]})));
-const REV=U.length;
-const $=id=>document.getElementById(id);
-const st={unit:0,idx:0,mode:"learn",rate:.85,rom:true,han:true,voice:"",free:false,prog:{},right:0,tries:0};
-try{Object.assign(st,JSON.parse(localStorage.getItem("kbe")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("kbe",JSON.stringify(st))}catch(e){}};
-window.claude?.hot?.snapshot?.(()=>st);
-let Q=null,showKo=false;
-const syn=window.speechSynthesis;let voices=[];let run=0;
-const lvl=id=>st.prog[id]??0;
-const bump=(id,d)=>{st.prog[id]=Math.max(0,Math.min(5,lvl(id)+d));save()};
-const seen=id=>id in st.prog;
-const pool=()=>{if(st.unit<REV)return ALL.filter(x=>x.ui===st.unit);return ALL.filter(x=>seen(x.id)).sort((a,b)=>lvl(a.id)-lvl(b.id)).slice(0,15)};
-const pickW=arr=>{const w=arr.map(x=>6-lvl(x.id));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[0]};
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const unitPct=ui=>{const ps=ALL.filter(x=>x.ui===ui);return Math.round(ps.reduce((s,x)=>s+lvl(x.id),0)/(ps.length*5)*100)};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const I={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',slow:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1 9.4 3.2 3.2-1.4 1.4L11 13.2V7h2z"/></svg>',rep:'<svg viewBox="0 0 24 24"><path d="M7 7h9V4l5 5-5 5v-3H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4zm10 10H8v3l-5-5 5-5v3h9a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4z"/></svg>',stop:'<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>'};
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const BARS=Array.from({length:34},(_,i)=>`<i style="--h:${Math.round(25+70*Math.sin(i/33*Math.PI)*(.5+rnd()*.5))};--d:${(rnd()*.5).toFixed(2)}"></i>`).join("");
-const waveOn=on=>document.querySelectorAll(".wave").forEach(w=>w.classList.toggle("on",on));
-const koV=()=>voices.filter(v=>/^ko/i.test(v.lang));
-const say=(text,lang="ko-KR",rate=st.rate)=>new Promise(res=>{
-  if(!syn){res();return}
-  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;
-  const v=lang.startsWith("ko")?(koV().find(v=>v.name===st.voice)||koV()[0]):voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-  if(v)u.voice=v;
-  const t=setTimeout(done,Math.max(4000,text.length*400/rate));
-  function done(){clearTimeout(t);waveOn(false);res()}
-  u.onstart=()=>waveOn(lang.startsWith("ko"));u.onend=done;u.onerror=done;
-  syn.speak(u);
-});
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const stop=()=>{run++;if(syn)syn.cancel();waveOn(false)};
-const play=(text,rate)=>{stop();const t=run;return say(text,"ko-KR",rate).then(()=>t===run)};
-const loadV=()=>{
-  voices=syn?syn.getVoices():[];const kv=koV();
-  $("voice").innerHTML=kv.length?kv.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/Microsoft |Google |Online \(Natural\)/g,"").slice(0,28))}</option>`).join(""):'<option value="">Default</option>';
-  if(st.voice&&kv.some(v=>v.name===st.voice))$("voice").value=st.voice;
-  $("warn").innerHTML=!syn?'<p class="warn">This browser has no speech engine, so audio can’t play. Try Chrome, Edge or Safari.</p>':(voices.length&&!kv.length)?'<p class="warn">No Korean voice found on this device, so audio may play in the wrong accent. Add one: iPhone/Mac, Settings › Accessibility › Spoken Content › Voices › Korean; Windows, Settings › Time &amp; language › Speech › Add voices › Korean; Android, Google Text-to-speech › Install voice data › Korean. Chrome on desktop usually includes Google 한국의.</p>':"";
-};
-const cur=()=>{const p=pool();if(st.idx>=p.length)st.idx=0;return p[st.idx]};
-const unitName=()=>st.unit<REV?U[st.unit].n:"Review mix";
-const strBars=id=>`<span class="str" aria-label="Strength ${lvl(id)} of 5">${[1,2,3,4,5].map(n=>`<i class="${lvl(id)>=n?"f":""}"></i>`).join("")}</span>`;
-function renderLine(){
-  $("track").innerHTML=U.map((u,i)=>`<button class="stn ${st.unit===i?"on":""}" data-u="${i}"><span class="dot" style="--p:${unitPct(i)}"><b>${i+1}</b></span><span class="nm">${u.n}</span><span class="pc">${u.k} · ${unitPct(i)}%</span></button>`).join("")+
-  `<button class="stn ${st.unit===REV?"on":""}" data-u="${REV}"><span class="dot" style="--p:0"><b>★</b></span><span class="nm">Review mix</span><span class="pc">your weakest 15</span></button>`;
-}
-function renderSide(){
-  const p=pool();
-  $("side").innerHTML=`<h2>${unitName()}</h2><p class="sub">${st.unit<REV?U[st.unit].k+", "+p.length+" phrases":"Phrases you have met, weakest first"}</p>`+
-  (p.length?`<ul class="list">${p.map((x,i)=>`<li><button data-i="${i}" class="${st.mode==="learn"&&i===st.idx?"on":""}"><span class="k">${x.ko}</span><span class="e">${x.en}</span>${strBars(x.id)}</button></li>`).join("")}</ul>`:`<p class="empty">Nothing here yet. Play some phrases in a unit first and they will collect here.</p>`);
-}
-const koWords=x=>x.ko.split(" ").map(w=>`<button data-w="${esc(w.replace(/[?!,]/g,""))}" title="Hear this word">${w}</button>`).join("");
-const veil=()=>(!st.han&&!showKo)?" veil":"";
-function learnView(){
-  const x=cur(),p=pool();if(!x){$("card").innerHTML='<p class="empty">Pick a unit on the line above to start.</p>';return}
-  $("card").className="card"+veil();
-  $("card").innerHTML=`<div class="meta"><span>Phrase ${st.idx+1} of ${p.length}</span><span>${unitName()}</span></div>
-  <div class="ko" lang="ko">${koWords(x)}</div>
-  ${!st.han&&!showKo?'<button class="reveal" id="rev">Show Korean text</button>':""}
-  ${st.rom?`<p class="rom">${x.rom}</p>`:""}
-  <p class="en">${x.en}</p>${x.note?`<p class="note">${x.note}</p>`:""}
-  <div class="wave" aria-hidden="true">${BARS}</div>
-  <div class="ctrl"><button class="btn" id="prev" aria-label="Previous">‹</button><button class="btn pri" id="play">${I.play}Play</button><button class="btn" id="slow">${I.slow}Slow</button><button class="btn" id="shadow">${I.rep}Shadow ×3</button><button class="btn" id="next" aria-label="Next">›</button></div>`;
-  $("hint").textContent="Tap a word to hear it alone. Shadow plays it three times with a gap for you to repeat out loud.";
-}
-function newListen(){
-  const p=pool();if(p.length<2){Q=null;return}
-  const t=pickW(p);const others=shuf((st.unit<REV?p:ALL).filter(x=>x.id!==t.id&&x.en!==t.en)).slice(0,3);
-  Q={t,opts:shuf([t,...others]),ans:null};
-}
-function listenView(){
-  if(!Q)newListen();
-  $("card").className="card";
-  if(!Q){$("card").innerHTML='<p class="empty">Learn a few phrases first; the review mix fills as you go.</p>';return}
-  const a=Q.ans!==null;
-  $("card").innerHTML=`<div class="meta"><span>What did you hear?</span><span class="score"><span>Correct <b>${st.right}</b> / ${st.tries}</span></span></div>
-  <div class="wave" aria-hidden="true">${BARS}</div>
-  <div class="ctrl"><button class="btn pri" id="lplay">${I.play}Play again</button><button class="btn" id="lslow">${I.slow}Slow</button></div>
-  <div class="opts">${Q.opts.map((o,i)=>`<button class="opt ${a&&o===Q.t?"ok":""} ${a&&Q.ans===i&&o!==Q.t?"no":""}" data-o="${i}" ${a?"disabled":""}>${o.en}</button>`).join("")}</div>
-  ${a?`<div class="ko" lang="ko">${koWords(Q.t)}</div>${st.rom?`<p class="rom">${Q.t.rom}</p>`:""}<div class="ctrl"><button class="btn go" id="lnext">Next sound ›</button></div>`:""}`;
-  $("hint").textContent="Listen without reading. Correct answers fill the yellow bars; misses lower them.";
-}
-let dr={phase:"idle",t:null};
-function speakView(){
-  const p=pool();$("card").className="card";
-  if(!p.length){$("card").innerHTML='<p class="empty">Learn a few phrases first; the review mix fills as you go.</p>';return}
-  const t=dr.t,ph=dr.phase;
-  $("card").innerHTML=`<div class="meta"><span>Hear English, say it in Korean, then check</span><label style="display:flex;gap:8px;align-items:center" for="free"><input type="checkbox" id="free" ${st.free?"checked":""}> Hands-free</label></div>
-  ${t?`<p class="big">${t.en}</p>`:'<p class="big">Ready when you are.</p>'}
-  <p class="step" id="step">${{idle:"Press start. You'll hear an English phrase, then have a few seconds to say it aloud.",prompt:"Listen…",think:"Say it in Korean, out loud.",answer:"Here's how it sounds. Repeat after it.",grade:"How did you do?"}[ph]}</p>
-  <div class="timer"><i id="tm"></i></div>
-  ${t&&(ph==="answer"||ph==="grade")?`<div class="ko" lang="ko">${koWords(t)}</div>${st.rom?`<p class="rom">${t.rom}</p>`:""}`:""}
-  <div class="wave" aria-hidden="true">${BARS}</div>
-  <div class="ctrl">${ph==="grade"?'<button class="btn go" id="gok">I said it</button><button class="btn" id="gno">I missed it</button><button class="btn" id="again">'+I.play+'Hear again</button>':ph==="idle"?'<button class="btn pri" id="dstart">'+I.play+'Start drill</button>':'<button class="btn" id="dstop">'+I.stop+'Stop</button>'}</div>`;
-  $("hint").textContent=st.free?"Hands-free runs on its own, like an audio lesson. Good for walks and commutes.":"Your device can't hear you here, so grade yourself honestly.";
-}
-async function drill(){
-  stop();const tok=run;const p=pool();if(!p.length)return;
-  dr={phase:"prompt",t:pickW(p)};render();
-  await say(dr.t.en,"en-US",1);if(tok!==run)return;
-  dr.phase="think";render();
-  const secs=Math.min(7,2.5+dr.t.ko.length*.25);const tm=$("tm");
-  if(tm){tm.style.transition="none";tm.style.width="0";tm.offsetWidth;tm.style.transition=`width ${secs}s linear`;tm.style.width="100%"}
-  await wait(secs*1000);if(tok!==run)return;
-  dr.phase="answer";render();
-  await say(dr.t.ko);if(tok!==run)return;await wait(900);if(tok!==run)return;
-  await say(dr.t.ko,"ko-KR",Math.max(.5,st.rate-.15));if(tok!==run)return;
-  if(st.free){if(!seen(dr.t.id))bump(dr.t.id,0);await wait(1400);if(tok===run)drill()}else{dr.phase="grade";render()}
-}
-function render(){
-  renderLine();renderSide();
-  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===st.mode));
-  ({learn:learnView,listen:listenView,speak:speakView})[st.mode]();
-  $("rate").value=st.rate;$("rateV").textContent=st.rate.toFixed(2)+"×";$("romT").checked=st.rom;$("hanT").checked=st.han;
-  save();
-}
-const touch=x=>{if(x&&!seen(x.id))bump(x.id,0)};
-document.addEventListener("click",async e=>{
-  const b=e.target.closest("button,input");if(!b)return;
-  if(b.dataset.u!==undefined){stop();st.unit=+b.dataset.u;st.idx=0;Q=null;dr={phase:"idle",t:null};showKo=false;render();return}
-  if(b.dataset.m){stop();st.mode=b.dataset.m;Q=null;dr={phase:"idle",t:null};render();return}
-  if(b.dataset.i!==undefined){if(st.mode!=="learn"){stop();st.mode="learn"}st.idx=+b.dataset.i;showKo=false;render();const x=cur();touch(x);play(x.ko);return}
-  if(b.dataset.w){play(b.dataset.w,Math.max(.5,st.rate-.1));return}
-  if(b.dataset.o!==undefined&&Q&&Q.ans===null){const i=+b.dataset.o;Q.ans=i;st.tries++;const ok=Q.opts[i]===Q.t;if(ok)st.right++;bump(Q.t.id,ok?1:-1);render();play(Q.t.ko);return}
-  const id=b.id,x=cur();
-  if(id==="play"){touch(x);renderSide();play(x.ko)}
-  else if(id==="slow"){touch(x);play(x.ko,.55)}
-  else if(id==="shadow"){touch(x);stop();const t=run;for(let k=0;k<3&&t===run;k++){await say(x.ko);if(t!==run)break;await wait(Math.max(1800,x.ko.length*260/st.rate))}}
-  else if(id==="next"||id==="prev"){stop();const n=pool().length;st.idx=(st.idx+(id==="next"?1:n-1))%n;showKo=false;render()}
-  else if(id==="rev"){showKo=true;render()}
-  else if(id==="lplay"){play(Q.t.ko)}
-  else if(id==="lslow"){play(Q.t.ko,.55)}
-  else if(id==="lnext"){newListen();render();play(Q.t.ko)}
-  else if(id==="dstart"){drill()}
-  else if(id==="dstop"){stop();dr={phase:"idle",t:null};render()}
-  else if(id==="gok"||id==="gno"){bump(dr.t.id,id==="gok"?1:-1);drill()}
-  else if(id==="again"){play(dr.t.ko)}
-  else if(id==="reset"){if(b.dataset.sure){stop();st.prog={};st.right=0;st.tries=0;b.textContent="Progress cleared";delete b.dataset.sure;render()}else{b.dataset.sure="1";b.textContent="Click again to confirm reset"}}
-});
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.id==="voice"){st.voice=t.value;save();play("안녕하세요")}
-  else if(t.id==="romT"){st.rom=t.checked;render()}
-  else if(t.id==="hanT"){st.han=t.checked;showKo=false;render()}
-  else if(t.id==="free"){st.free=t.checked;save();if(st.free&&dr.phase==="idle")drill();else render()}
-});
-$("rate").addEventListener("input",e=>{st.rate=+e.target.value;$("rateV").textContent=st.rate.toFixed(2)+"×";save()});
-document.addEventListener("keydown",e=>{
-  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(st.mode==="learn"){const x=cur();if(!x)return;
-    if(e.key===" "){e.preventDefault();touch(x);play(x.ko)}
-    else if(e.key==="s"||e.key==="S"){touch(x);play(x.ko,.55)}
-    else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){stop();const n=pool().length;st.idx=(st.idx+(e.key==="ArrowRight"?1:n-1))%n;showKo=false;render()}}
-  else if(st.mode==="listen"&&e.key===" "&&Q){e.preventDefault();play(Q.t.ko)}
-});
-if(syn){loadV();syn.onvoiceschanged=loadV}else loadV();
-const start=d=>{if(d&&typeof d==="object")Object.assign(st,d);render()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-</script>
+<dialog id="settings" aria-labelledby="setTitle">
+  <form method="dialog" class="setform">
+    <h2 id="setTitle">Settings</h2>
+    <label class="row" for="rate">Speed <input id="rate" type="range" min="0.5" max="1.2" step="0.05"> <output id="rateV" for="rate"></output></label>
+    <label class="row" for="voice">Korean voice <select id="voice"></select></label>
+    <p class="small" id="voiceNote"></p>
+    <label class="row" for="romT"><input id="romT" type="checkbox"> Show romanization</label>
+    <label class="row" for="hanT"><input id="hanT" type="checkbox"> Show Hangul (turn off to practise by ear)</label>
+    <label class="row" for="autoT"><input id="autoT" type="checkbox"> Play automatically on next and previous</label>
+    <div class="danger" id="resetBox"></div>
+    <div class="ctrl end"><button class="btn go" value="close" data-k="setclose">Done</button></div>
+  </form>
+</dialog>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

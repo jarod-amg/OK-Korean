@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OK Korean</string>
+    <string name="title_activity_main">OK Korean</string>
+    <string name="package_name">app.okkorean.mobile</string>
+    <string name="custom_url_scheme">app.okkorean.mobile</string>
+</resources>
