@@ -3,3 +3,7 @@ dist/
 dev-dist/
 *.log
 .DS_Store
+
+# Claude Code: personal settings, and Impeccable engine binaries (fetched on demand)
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/
